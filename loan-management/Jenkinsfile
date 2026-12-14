@@ -31,6 +31,12 @@ pipeline {
                 }
             }
         }
+        stage('Archive') {
+            steps {
+                archiveArtifacts artifacts: 'loan-management/target/*.jar',
+                fingerprint: true
+            }
+        }
     }
 
     post {
