@@ -15,15 +15,20 @@ pipeline {
             }
         }
 
+
         stage('Build') {
             steps {
-                bat 'mvn clean package -DskipTests'
+                dir('loan-management') {
+                    bat 'mvn clean package -DskipTests'
+                }
             }
         }
 
         stage('Test') {
             steps {
-                bat 'mvn test'
+                dir('loan-management') {
+                    bat 'mvn test'
+                }
             }
         }
     }
