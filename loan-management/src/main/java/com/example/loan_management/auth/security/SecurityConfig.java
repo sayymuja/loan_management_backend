@@ -118,7 +118,10 @@ public class SecurityConfig {
         CorsConfiguration configuration = new CorsConfiguration();
 
         configuration.setAllowedOrigins(
-                Arrays.asList("http://localhost:4200")
+                Arrays.asList(
+                        "http://localhost:4200",
+                        "http://192.168.1.69:4201"
+                )
         );
 
         configuration.setAllowedMethods(
