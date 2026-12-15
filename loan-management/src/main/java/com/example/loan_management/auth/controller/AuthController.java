@@ -61,7 +61,6 @@ public class AuthController {
     // =========================================================
     // LOGIN
     // =========================================================
-
     @PostMapping("/login")
     public ResponseEntity<AuthResponse> login(
             @RequestBody LoginRequest request) {
