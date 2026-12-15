@@ -120,7 +120,8 @@ public class SecurityConfig {
         configuration.setAllowedOrigins(
                 Arrays.asList(
                         "http://localhost:4200",
-                        "http://192.168.1.69:4201"
+                        "http://192.168.1.69:4201",
+                        "http://127.0.0.1:4201"
                 )
         );
 
