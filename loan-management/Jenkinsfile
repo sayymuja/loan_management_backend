@@ -15,37 +15,39 @@ pipeline {
             }
         }
 
-
-        stage('Build') {
+        stage('Build and Test') {
             steps {
                 dir('loan-management') {
-                    bat 'mvn clean package -DskipTests'
+                    bat 'mvn clean verify'
                 }
             }
         }
 
-        stage('Test') {
-            steps {
-                dir('loan-management') {
-                    bat 'mvn test'
-                }
-            }
-        }
         stage('Archive') {
             steps {
                 archiveArtifacts artifacts: 'loan-management/target/*.jar',
                 fingerprint: true
             }
         }
+
+        stage('Deploy') {
+            steps {
+                bat '''
+                    if not exist "C:\\loan-management-deploy\\backend" mkdir "C:\\loan-management-deploy\\backend"
+
+                    copy /Y "loan-management\\target\\loan-management-0.0.1-SNAPSHOT.jar" "C:\\loan-management-deploy\\backend\\loan-management-0.0.1-SNAPSHOT.jar"
+                '''
+            }
+        }
     }
 
     post {
         success {
-            echo 'Loan Management build successful!'
+            echo 'Loan Management deployment successful!'
         }
 
         failure {
-            echo 'Loan Management build failed!'
+            echo 'Loan Management pipeline failed!'
         }
     }
 }
